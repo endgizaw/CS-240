@@ -1,4 +1,4 @@
-# 16-Bit Minimlastic RISC Assembly Language
+# 16-Bit Minimalistic RISC Assembly Language
 ## Concept  
 A minimalistic 16-bit RISC assembly language and simulator/assembler that makes use of embedded and classic features. This language tries to keep the machine code small, all instructions are 16-bit words, with memory being word-addressed. Pseudo-instructions are also used to keep the language easy to read. 
 
