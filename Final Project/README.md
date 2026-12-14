@@ -4,9 +4,9 @@ A minimalistic 16-bit RISC assembly language and simulator/assembler that makes 
 
 **Specs **
 - Memory has 65,536 addressable 16-bit words
-- To comment, you must use 'cc' “comment” syntax, it is case-sensitive and must be cc neither CC or Cc
+- To comment, you must use `cc` “comment” syntax, it is case-sensitive and must be cc neither CC or Cc
 - All instructions fit in a 4-bit opcode with the 4 types, R-type, I-type, M-type, and B-type
-- Has 8 general registers 'R0'-'R7', 'PC', and 'FLAGS' ('Z', 'N', 'C')
+- Has 8 general registers `R0`-`R7`, `PC`, and `FLAGS` (`Z`, `N`, `C`)
 - 16 opcodes (`0x0`–`0xF`) across R-type (ALU/register jumps), I-type (`LDI`, `LUI`, `IN`/`OUT`), M-type (`LOAD`/`STORE`), and B-type (`BR` with condition codes).
 
 
