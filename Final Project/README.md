@@ -22,20 +22,28 @@ python3 -m unittest discover tests
 
 ## Nontrivial Examples
 
-### Example 1: Iterative Multiplication / Fibonacci
-- **Input:** `examples/example1.asm` (initial values loaded into `R1`, `R2`)
-- **Expected Result:** `OUT` prints the computed value and halts cleanly.
-- **Actual Result:** *(Paste terminal output from your run here)*
+### Example 1: Shift-and-Add Multiplication
+- **Input:** `examples/multiply.asm` run with `--in 7 13` (reads `7` into `R1` and `13` into `R2` via `IN`)
+- **Expected Result:** `OUT` prints `91` (`7 * 13`) and halts cleanly.
+- **Actual Result:**
+```text
+Assembled 18 words -> multiply.bin
+91
+```
 
 ### Example 2: Array Sum in Memory
-- **Input:** `examples/example2.asm` (stores array elements in memory, loops with `LOAD` and `ADD`)
-- **Expected Result:** `OUT` prints the total sum and halts cleanly.
-- **Actual Result:** *(Paste terminal output from your run here)*
+- **Input:** `examples/array_sum.asm` (stores `[10, 25, 7, 18, 40]` in memory via `.word` directives and loops with `LOAD` and `ADD`)
+- **Expected Result:** `OUT` prints `100` (`10 + 25 + 7 + 18 + 40`) and halts cleanly.
+- **Actual Result:**
+```text
+Assembled 17 words -> array_sum.bin
+100
+```
 
 ## Specs
 - Memory has `65,536` addressable 16-bit words, `0x0000`–`0xFFFF`
 - All words have a fixed 16-bit width for instructions
-- To comment, you must use `cc` “comment” syntax, it is case-sensitive and must be cc neither CC or Cc
+- To comment, you must use cc "comment" syntax, it is case-sensitive and must be cc neither CC or Cc
 - All instructions fit in a 4-bit opcode with the 4 types, R-type, I-type, M-type, and B-type
 - Has 8 general registers `R0`-`R7`, `PC`, and `FLAGS` (`Z`, `N`, `C`)
 - 16 opcodes (`0x0`–`0xF`) across R-type (ALU/register jumps), I-type (`LDI`, `LUI`, `IN`/`OUT`), M-type (`LOAD`/`STORE`), and B-type (`BR` with condition codes).
